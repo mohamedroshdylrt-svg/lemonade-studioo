@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lemonade Studio — إعلانات فيديو بالذكاء الاصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8E6;
+    --lemon:#FDBB1F;
+    --lemon-dark:#E8A50F;
+    --leaf:#7CB342;
+    --navy:#16213E;
+    --muted:#6b6558;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'Cairo', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Baloo 2', sans-serif;}
+  .mono{font-family:'JetBrains Mono', monospace; letter-spacing:0.03em;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6%;
+    background:rgba(255,248,230,0.85);
+    backdrop-filter:blur(8px);
+    transition:box-shadow .3s;
+  }
+  nav.scrolled{box-shadow:0 2px 20px rgba(22,33,62,0.08);}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.3rem;}
+  .logo svg{width:34px; height:34px;}
+  nav a.cta{
+    background:var(--navy); color:var(--cream); padding:10px 24px;
+    border-radius:30px; text-decoration:none; font-weight:700; font-size:0.95rem;
+    transition:transform .2s;
+  }
+  nav a.cta:hover{transform:translateY(-2px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding:120px 6% 60px; position:relative; overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+    max-width:1200px; margin:0 auto; width:100%;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--white); border:2px solid var(--lemon);
+    padding:6px 16px; border-radius:30px; font-size:0.85rem; font-weight:700;
+    margin-bottom:24px; color:var(--lemon-dark);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 4rem); line-height:1.15; font-weight:800;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{ color:var(--lemon-dark); position:relative; }
+  .hero p.lead{
+    font-size:1.15rem; color:var(--muted); max-width:480px; margin-bottom:32px; line-height:1.8;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--navy); color:var(--cream); padding:16px 32px; border-radius:40px;
+    text-decoration:none; font-weight:700; font-size:1rem; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s, box-shadow .2s; box-shadow:0 8px 24px rgba(22,33,62,0.18);
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(22,33,62,0.25);}
+  .btn-ghost{
+    border:2px solid var(--navy); color:var(--navy); padding:14px 30px; border-radius:40px;
+    text-decoration:none; font-weight:700; font-size:1rem;
+    transition:background .2s;
+  }
+  .btn-ghost:hover{background:var(--navy); color:var(--cream);}
+
+  /* Lemon hero illustration */
+  .lemon-wrap{ position:relative; display:flex; justify-content:center; align-items:center; height:420px; }
+  .lemon-slice{ width:340px; height:340px; animation:spin-slow 26s linear infinite; }
+  @keyframes spin-slow{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .stat-chip{
+    position:absolute; background:var(--white); border-radius:20px; padding:14px 20px;
+    box-shadow:0 10px 30px rgba(22,33,62,0.12); font-family:'Baloo 2';
+  }
+  .stat-chip.one{ top:8%; left:-6%; }
+  .stat-chip.two{ bottom:10%; right:-8%; }
+  .stat-chip b{ display:block; font-size:1.4rem; color:var(--lemon-dark); }
+  .stat-chip span{ font-size:0.78rem; color:var(--muted); font-weight:600; }
+
+  /* ---------- ZEST DIVIDER (signature element) ---------- */
+  .zest-divider{ width:100%; height:44px; display:block; }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:90px 6%; max-width:1200px; margin:0 auto; }
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .section-head .mono{ color:var(--leaf); font-size:0.85rem; font-weight:700; display:block; margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); }
+
+  /* ---------- WORK GRID ---------- */
+  .work-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:32px; }
+  .work-card{
+    background:var(--white); border-radius:24px; overflow:hidden;
+    box-shadow:0 10px 30px rgba(22,33,62,0.08);
+    transition:transform .3s, box-shadow .3s;
+  }
+  .work-card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(22,33,62,0.15); }
+  .work-media{
+    position:relative; aspect-ratio:9/16; background:var(--navy);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .work-media video{ width:100%; height:100%; object-fit:cover; }
+  .work-media .placeholder{ color:var(--cream); text-align:center; padding:20px; font-size:0.85rem; opacity:0.6; }
+  .work-tag{
+    position:absolute; top:14px; right:14px; background:var(--lemon);
+    color:var(--navy); font-weight:700; font-size:0.75rem; padding:5px 14px; border-radius:20px;
+  }
+  .work-info{ padding:20px 22px; }
+  .work-info h3{ font-size:1.15rem; margin-bottom:6px; }
+  .work-info p{ color:var(--muted); font-size:0.9rem; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:24px; }
+  .service-card{ background:var(--white); border-radius:20px; padding:32px 26px; text-align:right; }
+  .service-card .num{ font-family:'JetBrains Mono'; color:var(--lemon-dark); font-weight:700; font-size:0.9rem; }
+  .service-card h3{ font-size:1.2rem; margin:14px 0 10px; }
+  .service-card p{ color:var(--muted); font-size:0.92rem; line-height:1.7; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--navy); border-radius:32px; padding:70px 6%; text-align:center; color:var(--cream);
+    position:relative; overflow:hidden;
+  }
+  .contact-box h2{ font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:16px; }
+  .contact-box p{ color:#c9cee0; margin-bottom:36px; font-size:1.05rem; }
+  .contact-box .btn-primary{ background:var(--lemon); color:var(--navy); }
+
+  footer{ text-align:center; padding:36px 6% 50px; color:var(--muted); font-size:0.88rem; }
+
+  /* Floating WhatsApp */
+  .wa-float{
+    position:fixed; bottom:26px; left:26px; z-index:99;
+    background:#25D366; width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.25); text-decoration:none;
+    animation:pulse 2.5s infinite;
+  }
+  @keyframes pulse{ 0%,100%{box-shadow:0 8px 24px rgba(37,211,102,0.35);} 50%{box-shadow:0 8px 24px rgba(37,211,102,0.7);} }
+
+  @media(max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .lemon-wrap{ height:280px; order:-1; }
+    .stat-chip{ display:none; }
+  }
+  @media(prefers-reduced-motion: reduce){
+    .lemon-slice{ animation:none; }
+    .wa-float{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <svg viewBox="0 0 100 100" fill="none"><path d="M50 10c-22 0-38 16-38 38s16 38 38 38 38-16 38-38S72 10 50 10z" fill="#FDBB1F"/><circle cx="50" cy="48" r="16" fill="#FFF8E6"/><path d="M40 18c-4-10 4-16 12-14-2 8-6 12-12 14z" fill="#7CB342"/></svg>
+    Lemonade Studio
+  </div>
+  <a class="cta" href="#contact">اطلب إعلانك</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">⚡ إعلانات بالذكاء الاصطناعي</div>
+      <h1>لإعلانك طعم <span class="accent">مختلف</span></h1>
+      <p class="lead">بنحول منتجك أو مشروعك لإعلان فيديو احترافي بالذكاء الاصطناعي — أسرع وأوفر من التصوير التقليدي، وبنفس الجودة.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#work">شوف شغلنا</a>
+        <a class="btn-ghost" href="#contact">تواصل معانا</a>
+      </div>
+    </div>
+    <div class="lemon-wrap">
+      <svg class="lemon-slice" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="95" fill="#FDBB1F"/>
+        <circle cx="100" cy="100" r="78" fill="#FFF3CE"/>
+        <g stroke="#FDBB1F" stroke-width="3">
+          <line x1="100" y1="25" x2="100" y2="175"/>
+          <line x1="25" y1="100" x2="175" y2="100"/>
+          <line x1="47" y1="47" x2="153" y2="153"/>
+          <line x1="153" y1="47" x2="47" y2="153"/>
+          <line x1="100" y1="25" x2="60" y2="100"/>
+          <line x1="100" y1="25" x2="140" y2="100"/>
+          <line x1="100" y1="175" x2="60" y2="100"/>
+          <line x1="100" y1="175" x2="140" y2="100"/>
+        </g>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#FDBB1F" stroke-width="3"/>
+      </svg>
+      <div class="stat-chip one"><b>+40</b><span>إعلان اتعمل</span></div>
+      <div class="stat-chip two"><b>100%</b><span>AI-Powered</span></div>
+    </div>
+  </div>
+</section>
+
+<svg class="zest-divider" viewBox="0 0 1200 44" preserveAspectRatio="none">
+  <path d="M0,22 Q30,0 60,22 T120,22 T180,22 T240,22 T300,22 T360,22 T420,22 T480,22 T540,22 T600,22 T660,22 T720,22 T780,22 T840,22 T900,22 T960,22 T1020,22 T1080,22 T1140,22 T1200,22 V44 H0 Z" fill="#FFFFFF"/>
+</svg>
+
+<section id="work">
+  <div class="section-head">
+    <span class="mono">// PORTFOLIO</span>
+    <h2>نماذج من شغلنا</h2>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-card">
+      <div class="work-media">
+        <span class="work-tag">عطر فاخر</span>
+        <video controls poster="" preload="none">
+          <source src="videos/work-1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="work-info">
+        <h3>AUREL — إعلان عطر</h3>
+        <p>فيديو منتج سينمائي بالكامل بالذكاء الاصطناعي</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-media">
+        <span class="work-tag">عقاري</span>
+        <video controls poster="" preload="none">
+          <source src="videos/work-2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="work-info">
+        <h3>أبراج الماسة 2</h3>
+        <p>إعلان تسويقي لمشروع سكني وإداري</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-media">
+        <span class="work-tag">تقني</span>
+        <video controls poster="" preload="none">
+          <source src="videos/work-3.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="work-info">
+        <h3>Green Lion — Carplay Adapter</h3>
+        <p>إعلان منتج تقني لإكسسوار سيارات</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<svg class="zest-divider" viewBox="0 0 1200 44" preserveAspectRatio="none">
+  <path d="M0,22 Q30,44 60,22 T120,22 T180,22 T240,22 T300,22 T360,22 T420,22 T480,22 T540,22 T600,22 T660,22 T720,22 T780,22 T840,22 T900,22 T960,22 T1020,22 T1080,22 T1140,22 T1200,22 V0 H0 Z" fill="#FDBB1F" opacity="0.15"/>
+</svg>
+
+<section id="services">
+  <div class="section-head">
+    <span class="mono">// HOW IT WORKS</span>
+    <h2>إزاي بنشتغل</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="num">01</span>
+      <h3>هتبعتلنا صور منتجك</h3>
+      <p>مهما كان منتجك أو مشروعك، ابعتلنا صور حقيقية له نبني عليها الإعلان.</p>
+    </div>
+    <div class="service-card">
+      <span class="num">02</span>
+      <h3>بنكتب السكريبت والمشاهد</h3>
+      <p>بنجهز سكريبت احترافي ونحول كل مشهد لبرومبت دقيق بالذكاء الاصطناعي.</p>
+    </div>
+    <div class="service-card">
+      <span class="num">03</span>
+      <h3>بنولد ونركب الفيديو</h3>
+      <p>بنولد كل مشهد ونضيف الصوت والمونتاج النهائي بجودة احترافية.</p>
+    </div>
+    <div class="service-card">
+      <span class="num">04</span>
+      <h3>بتستلم إعلانك جاهز</h3>
+      <p>فيديو جاهز للنشر على السوشيال ميديا بأي فورمات تحتاجه.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <h2>جاهز تعمل إعلانك؟</h2>
+    <p>ابعتلنا رسالة دلوقتي ونبدأ نحول فكرتك لإعلان احترافي</p>
+    <a class="btn-primary" href="https://wa.me/20REPLACE_WHATSAPP_NUMBER" target="_blank">تواصل عبر واتساب</a>
+  </div>
+</section>
+
+<footer>
+  © Lemonade Studio — إعلانات فيديو بالذكاء الاصطناعي
+</footer>
+
+<a class="wa-float" href="https://wa.me/20REPLACE_WHATSAPP_NUMBER" target="_blank" aria-label="تواصل عبر واتساب">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.06L2 22l5.06-1.32A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.4-1.18l-.31-.18-3.01.79.8-2.93-.2-.32A7.94 7.94 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.8c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.4-.54-.41-.14-.01-.3-.01-.46-.01s-.42.06-.64.3c-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+</a>
+
+<script>
+  window.addEventListener('scroll', ()=>{
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+
+</body>
+</html>
